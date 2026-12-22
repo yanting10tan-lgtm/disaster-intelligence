@@ -1,0 +1,29 @@
+# Shared xBD data settings. Paths are relative to the repo root.
+seed: 42
+
+paths:
+  raw_root: data/raw/xbd            # holds hold/ and test/ (each with images/ and labels/)
+  tiles_dir: data/processed/tiles
+  crops_dir: data/processed/crops
+  manifests_dir: data/manifests
+
+xbd:
+  subsets: [hold, test]             # folders under raw_root to scan
+  max_pairs_per_event: 150          # keeps the lean run small; null = use everything
+
+damage_classes: [no-damage, minor-damage, major-damage, destroyed]
+
+# Whole events per split. Check the names printed by build_manifest before training.
+splits:
+  train: [hurricane-harvey, hurricane-matthew, socal-fire, midwest-flooding, guatemala-volcano, mexico-earthquake]
+  val: [hurricane-florence, palu-tsunami]
+  test: [hurricane-michael, santa-rosa-wildfire]
+
+tiling:
+  tile_size: 512
+  keep_empty_fraction: 0.2          # keep 20% of tiles that contain no buildings
+
+crops:
+  size: 128                         # crops are resized to 128 x 128
+  context: 1.5                      # crop side = 1.5 x the building's longest side
+  min_side_px: 6                    # skip slivers smaller than this

@@ -1,0 +1,22 @@
+experiment: building-seg
+run_name: resnet34-unet
+data_config: ml/configs/data.yaml
+
+model:
+  encoder: resnet34
+  pretrained: true                  # ImageNet weights, downloaded once by torchvision
+
+train:
+  epochs: 25
+  batch_size: 8
+  lr: 0.0003
+  weight_decay: 0.0001
+  num_workers: 2                    # use 0 on Windows if you hit DataLoader errors
+  amp: true                         # mixed precision on the GPU
+  bce_weight: 0.5                   # loss = 0.5 * BCE + 0.5 * Dice
+  crop_size: 384                    # random 384 px crops of the 512 px tiles
+  grad_clip: 1.0
+  early_stopping_patience: 6
+  max_batches_per_epoch: 0          # 0 = all; small numbers make a quick smoke test
+
+output_dir: model_artifacts/building_seg

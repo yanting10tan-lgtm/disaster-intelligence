@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Data, models and experiment logs live in Google Drive, never in Git
+data/
+model_artifacts/
+mlflow.db
+mlruns/
+mlartifacts/

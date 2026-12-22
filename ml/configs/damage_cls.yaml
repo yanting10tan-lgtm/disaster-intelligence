@@ -1,0 +1,28 @@
+# "Strong" Siamese setup: EfficientNet-B2 encoder, focal loss, balanced sampling, warmup.
+experiment: damage-cls
+run_name: siamese-effb2
+data_config: ml/configs/data.yaml
+
+model:
+  backbone: efficientnet_b2         # resnet18 | efficientnet_b0 | efficientnet_b2
+  pretrained: true
+  num_classes: 4
+  dropout: 0.3
+
+train:
+  epochs: 20
+  batch_size: 48
+  lr: 0.0003
+  weight_decay: 0.0001
+  num_workers: 2
+  amp: true
+  loss: focal                       # focal | ce
+  focal_gamma: 2.0
+  label_smoothing: 0.05
+  class_weighting: none             # none | inverse_sqrt
+  sampler: balanced                 # balanced | none
+  warmup_epochs: 2
+  early_stopping_patience: 5
+  max_batches_per_epoch: 0
+
+output_dir: model_artifacts/damage_cls

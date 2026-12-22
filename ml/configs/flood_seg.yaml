@@ -1,0 +1,32 @@
+experiment: flood-seg
+run_name: resnet34-unet-s1
+seed: 42
+
+flood_data:
+  raw_root: data/raw/sen1floods11
+  manifest: data/manifests/sen1floods11_manifest.csv
+  # Whole events per split. Run python -m ml.datasets.sen1floods11 first and check the names
+  # and chip counts. Bolivia is the dataset's own held-out test event.
+  splits:
+    train: [Ghana, India, Mekong, Nigeria, Pakistan, Somalia, USA]
+    val: [Paraguay, Spain]
+    test: [Bolivia, Sri-Lanka]
+
+model:
+  encoder: resnet34
+  pretrained: true                  # ImageNet filters still help on radar; the sweep tests false too
+
+train:
+  epochs: 40
+  batch_size: 8
+  lr: 0.0003
+  weight_decay: 0.0001
+  num_workers: 2
+  amp: true
+  bce_weight: 0.5
+  crop_size: 256
+  grad_clip: 1.0
+  early_stopping_patience: 8
+  max_batches_per_epoch: 0
+
+output_dir: model_artifacts/flood_seg
