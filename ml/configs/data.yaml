@@ -15,8 +15,8 @@ damage_classes: [no-damage, minor-damage, major-damage, destroyed]
 
 # Whole events per split. Check the names printed by build_manifest before training.
 splits:
-  train: [hurricane-harvey, hurricane-matthew, socal-fire, midwest-flooding, guatemala-volcano, mexico-earthquake]
-  val: [hurricane-florence, palu-tsunami]
+  train: [hurricane-florence, hurricane-matthew, socal-fire, midwest-flooding, guatemala-volcano, mexico-earthquake]
+  val: [hurricane-harvey, palu-tsunami]
   test: [hurricane-michael, santa-rosa-wildfire]
 
 tiling:
