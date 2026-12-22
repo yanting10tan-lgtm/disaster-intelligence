@@ -1,0 +1,21 @@
+# Three settings per model. Winners are picked on VALIDATION scores only.
+building:
+  config: ml/configs/building_seg.yaml
+  settings:
+    lr1e-4: [train.lr=0.0001]
+    lr3e-4: [train.lr=0.0003]
+    lr1e-3: [train.lr=0.001]
+
+damage:
+  config: ml/configs/damage_cls.yaml
+  settings:
+    focal-balanced: []
+    ce-weighted: [train.loss=ce, train.sampler=none, train.class_weighting=inverse_sqrt]
+    focal-balanced-lr1e-4: [train.lr=0.0001]
+
+flood:
+  config: ml/configs/flood_seg.yaml
+  settings:
+    pretrained-lr3e-4: []
+    pretrained-lr1e-3: [train.lr=0.001]
+    scratch-lr1e-3: [model.pretrained=false, train.lr=0.001]
