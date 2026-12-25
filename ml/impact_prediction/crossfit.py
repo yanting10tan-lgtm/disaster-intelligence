@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
 from torch.utils.data import DataLoader
 
 from ml.classification.damage.train import predict_logits, train
@@ -36,6 +37,16 @@ def predict_rows(checkpoint: str, crops: pd.DataFrame, names: list[str], source:
         out[f"p_{n}"] = probs[:, j]
     out["pred_source"] = source
     return out
+
+
+def finished_run(fold_cfg: dict) -> Path | None:
+    """Newest completed run with exactly these settings, so a disconnect does not repeat finished folds."""
+    for run in sorted(Path(fold_cfg["output_dir"]).glob(f"*-{fold_cfg['run_name']}"), reverse=True):
+        if (run / "best_val_metrics.json").exists():  # only written when training has finished
+            old = torch.load(run / "best.pt", map_location="cpu", weights_only=False)["config"]
+            if all(old[k] == fold_cfg[k] for k in ("data", "model", "train")):
+                return run
+    return None
 
 
 def main() -> None:
@@ -64,7 +75,11 @@ def main() -> None:
         fold_cfg["run_name"] = f"{cfg['run_name']}-crossfit{k}"
         fold_cfg["output_dir"] = f"{cfg['output_dir']}_crossfit"
         print(f"\nFold {k}: training without {held_out}")
-        run_dir = train(fold_cfg)
+        run_dir = finished_run(fold_cfg)
+        if run_dir:
+            print(f"Already finished, reusing {run_dir}")
+        else:
+            run_dir = train(fold_cfg)
         parts.append(predict_rows(str(run_dir / "best.pt"), crops[crops["event"].isin(held_out)],
                                   names, f"oof_fold{k}", device))
     parts.append(predict_rows(args.final_checkpoint, crops[crops["split"].isin(["val", "test"])],
