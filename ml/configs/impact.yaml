@@ -1,0 +1,15 @@
+experiment: impact-model
+run_name: impact-grid-250m
+seed: 42
+data_config: ml/configs/data.yaml   # the same event splits as the damage model
+
+impact:
+  building_predictions: data/manifests/impact_building_predictions.csv
+  dataset: data/manifests/impact_cells.csv
+  cell_size_m: 250
+  target:
+    severe_share: 0.25              # high impact if >= 25% of labelled buildings are major/destroyed
+    min_buildings: 3
+  cv_folds: 4
+  search_iter: 10
+  output_dir: model_artifacts/impact
